@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parul University — Official (Sample)</title>
+  <meta name="description" content="Parul University — courses, campus, admissions. Sample single-file site built with HTML, CSS and JavaScript." />
+
+  <!-- Simple, human-like CSS (single-file) -->
+  <style>
+    :root{
+      --blue:#0b63a8;
+      --accent:#f5a623;
+      --muted:#555;
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --radius:12px;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#222;line-height:1.5}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* Header / nav */
+    header{background:linear-gradient(90deg,var(--blue),#095289);color:#fff;padding:18px 0;}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+    nav{display:flex;justify-content:space-between;align-items:center}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:#fff;text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);color:#000;padding:8px 12px;border-radius:8px;font-weight:700}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;padding:36px 0}
+    .hero h1{margin:0 0 10px;font-size:32px}
+    .hero p{color:var(--muted);margin:0 0 16px}
+    .search-card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(12,24,40,0.06)}
+    .search-card input, .search-card select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef7;margin-bottom:10px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+
+    /* Cards grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(12,24,40,0.04)}
+    .card h3{margin:0 0 8px}
+    .meta{font-size:13px;color:var(--muted)}
+
+    /* Sections */
+    section{padding:24px 0}
+    .section-title{display:flex;justify-content:space-between;align-items:center}
+    .departments .dept{padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid #eef6fb}
+
+    /* Footer */
+    footer{padding:28px 0;color:#fff;background:#032b44;margin-top:24px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      nav{flex-direction:column;gap:12px}
+      .nav-links{flex-wrap:wrap}
+    }
+
+    /* Small interactive touches */
+    .hamburger{display:none}
+    @media (max-width:700px){.nav-links{display:none}.hamburger{display:block;color:#fff;cursor:pointer;font-weight:700}}
+    .show{display:flex}
+
+    /* Contact form */
+    form .row{display:flex;gap:12px}
+    form .row .col{flex:1}
+    input, textarea{font-family:inherit}
+    .tiny{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=1f5c9c2c0f1b83f73d6b6f2c1f5d9a6f" alt="Parul Logo"/>
+          <div>
+            <div style="font-weight:800">Parul University</div>
+            <div style="font-size:12px;color:#dbeefc;margin-top:2px">Empowering education since 2009</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="hamburger" id="hamb">Menu</div>
+          <div class="nav-links" id="navlinks">
+            <a href="#about">About</a>
+            <a href="#departments">Departments</a>
+            <a href="#admissions">Admissions</a>
+            <a href="#campus">Campus</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <a class="cta" href="#apply">Apply</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="home">
+      <div>
+        <h1>Shaping careers • Research • Innovation</h1>
+        <p>Parul University provides academic programs across engineering, management, pharmacy, design and health sciences. Explore courses, campus life and admission details below.</p>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Faculty of Engineering</h3>
+            <div class="meta">B.Tech, M.Tech — CSE | ECE | ME</div>
+          </div>
+          <div class="card">
+            <h3>Faculty of Management</h3>
+            <div class="meta">BBA | MBA — placement-focused programs</div>
+          </div>
+          <div class="card">
+            <h3>Health & Allied Sciences</h3>
+            <div class="meta">Pharmacy, Nursing, Physiotherapy</div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="search-card">
+          <strong>Find a program</strong>
+          <p class="tiny">Search courses offered at Parul University</p>
+          <select id="faculty">
+            <option value="">-- Select faculty --</option>
+            <option>Engineering</option>
+            <option>Management</option>
+            <option>Pharmacy</option>
+            <option>Design</option>
+            <option>Applied Health</option>
+          </select>
+          <input id="keyword" placeholder="Keyword, e.g., 'Computer Science'" />
+          <button class="btn" id="searchBtn" style="background:var(--blue);color:#fff">Search</button>
+          <p id="searchResult" class="tiny" style="margin-top:10px"></p>
+        </div>
+
+        <div style="margin-top:12px;text-align:center;font-size:13px;color:var(--muted)">
+          <div>Upcoming Intake: <strong>July 2026</strong></div>
+          <div style="margin-top:6px">Scholarships • Industry partnerships • Student housing</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="section-title">
+        <h2>About Parul University</h2>
+        <div class="tiny">A short overview</div>
+      </div>
+      <p style="color:var(--muted);margin-top:8px">Parul University is a multi-disciplinary institution focused on teaching, research and community engagement. This sample website is a simplified single-page layout meant for demonstration and small projects.</p>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card">
+          <h3>Mission</h3>
+          <p class="tiny">To provide high-quality education and foster innovation, entrepreneurship and social responsibility among students.</p>
+        </div>
+        <div class="card">
+          <h3>Vision</h3>
+          <p class="tiny">To be a globally respected university creating leaders and researchers.</p>
+        </div>
+        <div class="card">
+          <h3>Values</h3>
+          <p class="tiny">Integrity • Excellence • Inclusivity • Collaboration</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="departments" class="departments">
+      <div class="section-title">
+        <h2>Departments & Programs</h2>
+        <div class="tiny">Click a department to expand</div>
+      </div>
+
+      <div class="grid" style="margin-top:12px">
+        <div class="dept card" data-dept="cse">
+          <h3>Computer Science (CSE)</h3>
+          <p class="tiny">B.Tech, M.Tech — Specializations: AI/ML, Data Science, Cybersecurity</p>
+          <button class="btn" data-toggle="cse">More</button>
+          <div class="details" id="cse" style="display:none;margin-top:10px;color:var(--muted)">
+            <p>Research labs, active placement cell, student clubs and internship pipelines with industry partners.</p>
+          </div>
+        </div>
+
+        <div class="dept card" data-dept="ece">
+          <h3>Electronics & Communication (ECE)</h3>
+          <p class="tiny">VLSI, Embedded Systems, IoT</p>
+          <button class="btn" data-toggle="ece">More</button>
+          <div class="details" id="ece" style="display:none;margin-top:10px;color:var(--muted)">
+            <p>Hands-on labs, project-based learning and faculty-led research opportunities.</p>
+          </div>
+        </div>
+
+        <div class="dept card">
+          <h3>Architecture & Design</h3>
+          <p class="tiny">B.Des, M.Des — studios, workshops and exhibitions</p>
+        </div>
+
+        <div class="dept card">
+          <h3>Management</h3>
+          <p class="tiny">BBA, MBA — industry internships and entrepreneurship support</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="admissions">
+      <div class="section-title">
+        <h2>Admissions</h2>
+        <div class="tiny">How to apply</div>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:14px">
+        <div style="flex:1;min-width:260px" class="card">
+          <h3>Undergraduate</h3>
+          <p class="tiny">Application → Entrance/merit → Counselling → Fee payment</p>
+        </div>
+        <div style="flex:1;min-width:260px" class="card">
+          <h3>Postgraduate</h3>
+          <p class="tiny">Statement of purpose, transcripts, interviews (if applicable)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="campus">
+      <div class="section-title">
+        <h2>Campus & Facilities</h2>
+        <div class="tiny">A quick look</div>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6a2f2f3a8fab0f1f2c0b9f8b3c7f9a14" alt="campus" style="width:100%;border-radius:8px;display:block;margin-bottom:10px;max-height:160px;object-fit:cover" />
+          <h3>Libraries & Labs</h3>
+          <p class="tiny">Modern libraries, research journals and computing labs with GPU access for ML projects.</p>
+        </div>
+        <div class="card">
+          <h3>Hostels & Sports</h3>
+          <p class="tiny">Separate hostels, dining and sports facilities including grounds, gym and courts.</p>
+        </div>
+        <div class="card">
+          <h3>Placements</h3>
+          <p class="tiny">Dedicated placement cell — companies visit for internships and full-time roles.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact / Enquiry</h2>
+        <div class="tiny">Send us a message</div>
+      </div>
+
+      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px">
+        <div style="flex:1;min-width:320px" class="card">
+          <form id="contactForm">
+            <div style="margin-bottom:10px">
+              <label class="tiny">Full name</label>
+              <input id="name" required placeholder="Your name" />
+            </div>
+            <div style="margin-bottom:10px">
+              <label class="tiny">Email</label>
+              <input id="email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div style="margin-bottom:10px">
+              <label class="tiny">Message</label>
+              <textarea id="message" rows="4" placeholder="How can we help?" required></textarea>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn" type="submit" style="background:var(--blue);color:#fff">Send</button>
+              <div id="formStatus" class="tiny" style="color:var(--muted)"></div>
+            </div>
+          </form>
+        </div>
+
+        <div style="flex:1;min-width:240px" class="card">
+          <h3>Get in touch</h3>
+          <p class="tiny">Address: Parul University, Vadodara, Gujarat</p>
+          <p class="tiny">Phone: +91 12345 67890</p>
+          <p class="tiny">Email: admissions@paruluniversity.example</p>
+          <div style="margin-top:16px">
+            <a href="#" class="tiny">Visit official site</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong>Parul University</strong>
+        <div class="tiny">© "Sample" — This is a demo site</div>
+      </div>
+      <div class="tiny">Designed with care • Fast • Responsive</div>
+    </div>
+  </footer>
+
+  <!-- Small JavaScript: menu toggle, search simulation, simple form handling and department toggles -->
+  <script>
+    // Menu toggle for small screens
+    document.getElementById('hamb').addEventListener('click', function(){
+      var nav = document.getElementById('navlinks');
+      if(nav.classList.contains('show')) nav.classList.remove('show');
+      else nav.classList.add('show');
+    });
+
+    // Simple search simulation (client-side)
+    document.getElementById('searchBtn').addEventListener('click', function(){
+      var fac = document.getElementById('faculty').value;
+      var kw = document.getElementById('keyword').value.trim();
+      var result = document.getElementById('searchResult');
+      if(!fac && !kw){ result.textContent = 'Try selecting a faculty or entering a keyword.'; return; }
+      result.textContent = 'Showing results for ' + (fac||'all faculties') + (kw?(' — "'+kw+'"'):'') + ' (sample)';
+    });
+
+    // Departments expand/collapse
+    document.querySelectorAll('[data-toggle]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-toggle');
+        var el = document.getElementById(id);
+        if(!el) return;
+        if(el.style.display === 'none' || el.style.display === '') el.style.display = 'block';
+        else el.style.display = 'none';
+      });
+    });
+
+    // Contact form (client-side demo) — no server, show message and reset
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var msg = document.getElementById('message').value.trim();
+      var status = document.getElementById('formStatus');
+      if(!name||!email||!msg){ status.textContent = 'Please fill in all fields.'; return; }
+      // Minimal validation
+      if(!/^\S+@\S+\.\S+$/.test(email)){ status.textContent = 'Please use a valid email address.'; return; }
+      status.textContent = 'Thanks — your enquiry was received (demo).';
+      setTimeout(function(){ document.getElementById('contactForm').reset(); }, 800);
+    });
+  </script>
+</body>
+</html>
